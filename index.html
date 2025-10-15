@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Task Preview</title>
+</head>
+<body>
+  <h1>Task: preview</h1>
+  <div id="app">
+    <img id="captcha" alt="captcha sample" />
+    <p id="result">No result yet</p>
+  </div>
+<script>
+async function load() {
+  const params = new URLSearchParams(window.location.search);
+  const url = params.get('url');
+  const img = document.getElementById('captcha');
+  if (url) {
+    img.src = url;
+  } else {
+    img.src = '';
+  }
+  // dummy solve: read text from ?solve= param to simulate solving
+  const solved = params.get('solve');
+  if (solved) {
+    document.getElementById('result').textContent = solved;
+  }
+}
+load();
+</script>
+</body>
+</html>
